@@ -3,6 +3,7 @@
     class Program
     {
         static List<string?> seats = new() { null, null, null, null, null };
+        static List<DateTime?> sessionStarts = new() { null, null, null, null, null }; // ← ИСПРАВЛЕНО
         static int completedSessions = 0;
         static int totalRevenue = 0;
 
@@ -74,10 +75,42 @@
             }
 
             seats[seatNum - 1] = nick;
+            sessionStarts[seatNum - 1] = DateTime.Now;
             Console.WriteLine($"Игрок '{nick}' занял место {seatNum}.");
         }
 
-        static void FinishSession() { Console.WriteLine("Завершение сеанса пока не реализовано."); }
+        static void FinishSession()
+        {
+            Console.Write("Номер места (1-5): ");
+            if (!int.TryParse(Console.ReadLine(), out int seatNum) || seatNum < 1 || seatNum > 5)
+            {
+                Console.WriteLine("Неверный номер места.");
+                return;
+            }
+
+            if (seats[seatNum - 1] == null)
+            {
+                Console.WriteLine("Место свободно, сеанс не начат.");
+                return;
+            }
+
+            Console.Write("Длительность в минутах: ");
+            if (!int.TryParse(Console.ReadLine(), out int minutes) || minutes <= 0)
+            {
+                Console.WriteLine("Длительность должна быть целым числом больше нуля. Сеанс остаётся открытым.");
+                return;
+            }
+
+            int payment = minutes * 2;
+            Console.WriteLine($"Сумма к оплате: {payment} ₽");
+
+            totalRevenue += payment;
+            completedSessions++;
+            seats[seatNum - 1] = null;
+            sessionStarts[seatNum - 1] = null;
+            Console.WriteLine($"Место {seatNum} освобождено.");
+        }
+
         static void ShowReport() { Console.WriteLine("Отчёт пока не реализован."); }
     }
 }
