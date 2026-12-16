@@ -101,7 +101,9 @@
                 return;
             }
 
-            int payment = minutes * 2;
+            // Было: int payment = minutes * 2;
+            // Стало:
+            int payment = (int)Math.Ceiling(minutes / 15.0) * 30;
             Console.WriteLine($"Сумма к оплате: {payment} ₽");
 
             totalRevenue += payment;
