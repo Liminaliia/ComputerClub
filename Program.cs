@@ -111,6 +111,18 @@
             Console.WriteLine($"Место {seatNum} освобождено.");
         }
 
-        static void ShowReport() { Console.WriteLine("Отчёт пока не реализован."); }
+        static void ShowReport()
+        {
+            static void ShowReport()
+            {
+                int free = seats.Count(s => s == null);
+                int occupied = seats.Count - free;
+                Console.WriteLine("\n--- Отчёт за смену ---");
+                Console.WriteLine($"Свободных мест: {free}");
+                Console.WriteLine($"Занятых мест: {occupied}");
+                Console.WriteLine($"Завершённых сеансов: {completedSessions}");
+                Console.WriteLine($"Выручка: {totalRevenue} ₽");
+            }
+        }
     }
 }
