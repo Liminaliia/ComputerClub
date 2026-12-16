@@ -31,8 +31,52 @@
             }
         }
 
-        static void ShowHall() { Console.WriteLine("Зал пока не реализован."); }
-        static void StartSession() { Console.WriteLine("Начало сеанса пока не реализовано."); }
+        static void ShowHall()
+        {
+            Console.WriteLine("\n--- Зал ---");
+            for (int i = 0; i < seats.Count; i++)
+            {
+                string status = seats[i] ?? "Свободно";
+                Console.WriteLine($"Место {i + 1}: {status}");
+            }
+        }
+
+        static void StartSession()
+        {
+            Console.Write("Номер места (1-5): ");
+            if (!int.TryParse(Console.ReadLine(), out int seatNum) || seatNum < 1 || seatNum > 5)
+            {
+                Console.WriteLine("Неверный номер места.");
+                return;
+            }
+
+            if (seats[seatNum - 1] != null)
+            {
+                Console.WriteLine("Место уже занято.");
+                return;
+            }
+
+            Console.Write("Ник игрока: ");
+            string? nick = Console.ReadLine()?.Trim();
+            if (string.IsNullOrEmpty(nick))
+            {
+                Console.WriteLine("Ник не может быть пустым.");
+                return;
+            }
+
+            for (int i = 0; i < seats.Count; i++)
+            {
+                if (seats[i]?.Equals(nick, StringComparison.OrdinalIgnoreCase) == true)
+                {
+                    Console.WriteLine($"Игрок '{nick}' уже занимает место {i + 1}.");
+                    return;
+                }
+            }
+
+            seats[seatNum - 1] = nick;
+            Console.WriteLine($"Игрок '{nick}' занял место {seatNum}.");
+        }
+
         static void FinishSession() { Console.WriteLine("Завершение сеанса пока не реализовано."); }
         static void ShowReport() { Console.WriteLine("Отчёт пока не реализован."); }
     }
